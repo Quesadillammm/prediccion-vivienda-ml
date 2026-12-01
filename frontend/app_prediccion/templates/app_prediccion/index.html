@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predicción de Precios de Vivienda</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 8px; text-align: center; }
+    p.subtitle { color: #94a3b8; font-size: 0.9rem; margin-bottom: 24px; text-align: center; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; color: #cbd5e1; }
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+    input[type="number"]:focus { outline: none; border-color: #38bdf8; }
+    button {
+      width: 100%;
+      background: #10b981;
+      color: #022c22;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #34d399; }
+    .result {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #064e3b;
+      border: 1px solid #10b981;
+      text-align: center;
+    }
+    .result span { display: block; font-size: 0.85rem; color: #a7f3d0; margin-bottom: 4px; }
+    .result strong { font-size: 1.6rem; color: #ffffff; }
+    .error {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #450a0a;
+      border: 1px solid #ef4444;
+      color: #fecaca;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Predicción de Vivienda</h1>
+    <p class="subtitle">Regresión Lineal (FastAPI + Django)</p>
+
+    <form method="POST">
+      {% csrf_token %}
+      <label for="metros_cuadrados">Superficie de la vivienda (m²)</label>
+      <input
+        type="number"
+        id="metros_cuadrados"
+        name="metros_cuadrados"
+        step="any"
+        min="1"
+        placeholder="Ej. 95"
+        value="{{ metros_cuadrados }}"
+        required
+      />
+      <button type="submit">Calcular precio estimado</button>
+    </form>
+
+    {% if precio_estimado %}
+      <div class="result">
+        <span>Valor estimado para {{ metros_cuadrados }} m²</span>
+        <strong>$ {{ precio_estimado }}</strong>
+      </div>
+    {% endif %}
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+  </div>
+</body>
+</html>
